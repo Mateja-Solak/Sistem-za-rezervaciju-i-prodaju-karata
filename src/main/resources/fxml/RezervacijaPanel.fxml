@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane fx:controller="org.example.ui.RezervacijaController"
+         xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml/1">
+    <center>
+        <TableView fx:id="table" />
+    </center>
+    <bottom>
+        <VBox>
+            <TitledPane text="Podaci o rezervaciji" collapsible="false">
+                <content>
+                    <GridPane hgap="8" vgap="5" style="-fx-padding: 8 8 6 8;">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="160" halignment="RIGHT"/>
+                            <ColumnConstraints minWidth="220" hgrow="SOMETIMES"/>
+                        </columnConstraints>
+                        <Label text="Status:"             GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="cbStatus"    prefWidth="140" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label text="Zaradjena provizija:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="tfProvizija" prefWidth="120" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Kupac:"              GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <ComboBox fx:id="cbKupac"     prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Label text="Ambasador:"          GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <ComboBox fx:id="cbAmbasador" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    </GridPane>
+                </content>
+            </TitledPane>
+<HBox spacing="6" style="-fx-padding: 5 8 5 8; -fx-border-color: #ddd; -fx-border-width: 1 0 0 0;">
+                <Button text="Dodaj"    onAction="#addRecord"/>
+                <Button text="Izmijeni" onAction="#updateRecord"/>
+                <Button text="Obriši"   onAction="#deleteRecord"/>
+                <Button text="Osvježi"  onAction="#refreshData"/>
+                <Button text="Očisti"   onAction="#clearForm"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
+

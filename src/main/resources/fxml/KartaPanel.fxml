@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ui.KartaController">
+    <center>
+        <TableView fx:id="table" />
+    </center>
+    <bottom>
+        <VBox>
+            <TitledPane collapsible="false" text="Podaci o karti">
+                <content>
+                    <GridPane hgap="8" style="-fx-padding: 8 8 6 8;" vgap="5">
+                        <columnConstraints>
+                            <ColumnConstraints halignment="RIGHT" minWidth="160.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="300.0" />
+                        </columnConstraints>
+                        <Label text="Sjedište (opcionalno):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="tfSjediste" prefWidth="120" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="ID karte (agencija):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="tfIdAgencija" prefWidth="160" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="cbStatus" prefWidth="130" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="Koncert / Sektor:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <ComboBox fx:id="cbKoncertSektor" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label text="Kupovina:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <ComboBox fx:id="cbKupovina" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label text="Rezervacija:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                        <ComboBox fx:id="cbRezervacija" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                       
+                    </GridPane>
+                </content>
+            </TitledPane>
+            <HBox spacing="6" style="-fx-padding: 5 8 5 8; -fx-border-color: #ddd; -fx-border-width: 1 0 0 0;">
+                <Button onAction="#addRecord" text="Dodaj" />
+                <Button onAction="#updateRecord" text="Izmijeni" />
+                <Button onAction="#deleteRecord" text="Obriši" />
+                <Button onAction="#refreshData" text="Osvježi" />
+                <Button onAction="#clearForm" text="Očisti" />
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

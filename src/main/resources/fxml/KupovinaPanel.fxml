@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ui.KupovinaController">
+    <center>
+        <SplitPane dividerPositions="0.55" orientation="VERTICAL">
+            <items>
+                <!-- TOP – kupovina list + form -->
+                <BorderPane>
+                    <center>
+                        <TableView fx:id="table" />
+                    </center>
+                    <bottom>
+                        <VBox>
+                            <TitledPane collapsible="false" text="Podaci o kupovinii">
+                                <content>
+                                    <GridPane hgap="8" style="-fx-padding: 8 8 6 8;" vgap="5">
+                                        <columnConstraints>
+                                            <ColumnConstraints halignment="RIGHT" minWidth="155" />
+                                            <ColumnConstraints hgrow="SOMETIMES" minWidth="200" />
+                                        </columnConstraints>
+                                        <Label text="Ukupan iznos (KM):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="tfIznos" prefWidth="120" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <Label text="Način plaćanja:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <ComboBox fx:id="cbNacin" prefWidth="140" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <Label text="Radnik:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <ComboBox fx:id="cbRadnik" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <rowConstraints>
+                                 <RowConstraints />
+                                 <RowConstraints />
+                                 <RowConstraints />
+                              </rowConstraints>
+                                    </GridPane>
+                                </content>
+                            </TitledPane>
+<HBox spacing="6" style="-fx-padding: 5 8 5 8; -fx-border-color: #ddd; -fx-border-width: 1 0 0 0;">
+                                <Button onAction="#addRecord" text="Dodaj" />
+                                <Button onAction="#updateRecord" text="Izmijeni" />
+                                <Button onAction="#deleteRecord" text="Obriši" />
+                                <Button onAction="#refreshData" text="Osvježi" />
+                                <Button onAction="#clearForm" text="Očisti" />
+                            </HBox>
+                        </VBox>
+                    </bottom>
+                </BorderPane>
+                <!-- BOTTOM – karte table -->
+                <BorderPane>
+                    <top>
+                        <Label style="-fx-font-weight:bold; -fx-padding:5 6 4 6; -fx-font-size:13;" text="  Karte prodane u odabranoj kupovini" />
+                    </top>
+                    <center>
+                        <TableView fx:id="karteTable" />
+                    </center>
+                </BorderPane>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

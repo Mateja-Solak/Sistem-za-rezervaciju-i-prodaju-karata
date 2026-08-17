@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane fx:controller="org.example.ui.KoncertSektorController"
+         xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml/1">
+    <center>
+        <TableView fx:id="table" />
+    </center>
+    <bottom>
+        <VBox>
+            <TitledPane text="Koncert ↔ Sektor (cijena karte)" collapsible="false">
+                <content>
+                    <GridPane hgap="8" vgap="5" style="-fx-padding: 8 8 6 8;">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150" halignment="RIGHT"/>
+                            <ColumnConstraints minWidth="280" hgrow="SOMETIMES"/>
+                        </columnConstraints>
+                        <Label text="Koncert:"           GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="cbKoncert" prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label text="Sektor:"            GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="cbSektor"  prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Cijena karte (KM):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextField fx:id="tfCijena" prefWidth="100" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    </GridPane>
+                </content>
+            </TitledPane>
+            <HBox spacing="6" style="-fx-padding: 5 8 5 8; -fx-border-color: #ddd; -fx-border-width: 1 0 0 0;">
+                <Button text="Dodaj"          onAction="#addRecord"/>
+                <Button text="Izmijeni cijenu" onAction="#updateRecord"/>
+                <Button text="Obriši"          onAction="#deleteRecord"/>
+                <Button text="Osvježi"         onAction="#refreshData"/>
+                <Button text="Očisti"          onAction="#clearForm"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
+

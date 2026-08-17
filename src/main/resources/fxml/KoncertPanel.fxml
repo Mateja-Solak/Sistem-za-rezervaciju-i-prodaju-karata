@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane fx:controller="org.example.ui.KoncertController"
+         xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml/1">
+    <center>
+        <SplitPane orientation="VERTICAL" dividerPositions="0.62">
+            <items>
+                <!-- TOP – concert list + form -->
+                <BorderPane>
+                    <center>
+                        <TableView fx:id="table" />
+                    </center>
+                    <bottom>
+                        <VBox>
+                            <TitledPane text="Podaci o koncertu" collapsible="false">
+                                <content>
+                                    <GridPane hgap="8" vgap="5" style="-fx-padding: 8 8 6 8;">
+                                        <columnConstraints>
+                                            <ColumnConstraints minWidth="175" halignment="RIGHT"/>
+                                            <ColumnConstraints minWidth="220" hgrow="SOMETIMES"/>
+                                        </columnConstraints>
+                                        <Label text="Naziv:"               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                        <TextField fx:id="tfNaziv"   prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                        <Label text="Datum (YYYY-MM-DD):"  GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                        <TextField fx:id="tfDatum"   promptText="YYYY-MM-DD" prefWidth="130" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                        <Label text="Vrijeme (HH:MM:SS):"  GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                        <TextField fx:id="tfVrijeme" promptText="HH:MM:SS"  prefWidth="110" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                        <Label text="Lokacija:"            GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                        <ComboBox fx:id="cbLokacija" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                    </GridPane>
+                                </content>
+                            </TitledPane>
+                            <HBox spacing="6" style="-fx-padding: 5 8 5 8; -fx-border-color: #ddd; -fx-border-width: 1 0 0 0;">
+                                <Button text="Dodaj"    onAction="#addRecord"/>
+                                <Button text="Izmijeni" onAction="#updateRecord"/>
+                                <Button text="Obriši"   onAction="#deleteRecord"/>
+                                <Button text="Osvježi"  onAction="#refreshData"/>
+                                <Button text="Očisti"   onAction="#clearForm"/>
+                            </HBox>
+                        </VBox>
+                    </bottom>
+                </BorderPane>
+                <!-- BOTTOM – performers -->
+                <BorderPane>
+                    <top>
+                        <Label text="  Izvodjači na odabranom koncertu"
+                               style="-fx-font-weight:bold; -fx-padding:5 6 4 6; -fx-font-size:13;"/>
+                    </top>
+                    <center>
+                        <TableView fx:id="izvTable" />
+                    </center>
+                    <bottom>
+                        <HBox spacing="6" style="-fx-padding: 5 8 5 8; -fx-border-color: #ddd; -fx-border-width: 1 0 0 0;">
+                            <Button text="Dodaj izvodjača"  onAction="#dodajIzvodjaca"/>
+                            <Button text="Ukloni izvodjača" onAction="#ukloniIzvodjaca"/>
+                        </HBox>
+                    </bottom>
+                </BorderPane>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>
+

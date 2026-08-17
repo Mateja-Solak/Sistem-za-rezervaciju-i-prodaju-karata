@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane fx:controller="org.example.ui.ProdajaController"
+         xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml/1">
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color:transparent;">
+            <content>
+                <VBox spacing="8" style="-fx-padding: 6;">
+
+                    <!-- ── 1. Kreiranje rezervacije ─────────────────── -->
+                    <TitledPane text="1.  Kreiranje rezervacije   (kreiraj_rezervaciju)" collapsible="false">
+                        <content>
+                            <VBox>
+                                <GridPane hgap="8" vgap="5" style="-fx-padding: 8 8 4 8;">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="140" halignment="RIGHT"/>
+                                        <ColumnConstraints minWidth="280" hgrow="SOMETIMES"/>
+                                    </columnConstraints>
+                                    <Label text="Kupac:"       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                    <ComboBox fx:id="cbRezKupac"     prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="Ambasador:"   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                    <ComboBox fx:id="cbRezAmbasador" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="Koncert:"     GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                    <ComboBox fx:id="cbRezKoncert"   prefWidth="280" onAction="#onRezKoncertChanged" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    <Label text="Sektor:"      GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                    <ComboBox fx:id="cbRezSektor"    prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                    <Label text="Broj karata:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                    <Spinner fx:id="spBrojKarata" prefWidth="80" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                </GridPane>
+                                <HBox spacing="8" style="-fx-padding: 4 8 6 8;">
+                                    <Button text="Rezerviši karte" onAction="#kreirajRezervaciju"/>
+                                    <Label fx:id="lblRezRezultat" text=" " wrapText="true"/>
+                                </HBox>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <!-- ── 2. Pretvori u kupovinu ──────────────────── -->
+                    <TitledPane text="2.  Naplata — pretvori rezervaciju u kupovinu   (pretvori_u_kupovinu)" collapsible="false">
+                        <content>
+                            <VBox>
+                                <GridPane hgap="8" vgap="5" style="-fx-padding: 8 8 4 8;">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="170" halignment="RIGHT"/>
+                                        <ColumnConstraints minWidth="320" hgrow="SOMETIMES"/>
+                                    </columnConstraints>
+                                    <Label text="Rezervacija (aktivne):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                    <ComboBox fx:id="cbKupRezervacija" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="Radnik (prodavač):"     GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                    <ComboBox fx:id="cbKupRadnik"       prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="Način plaćanja:"        GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                    <ComboBox fx:id="cbKupNacin"        prefWidth="140" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                </GridPane>
+                                <HBox spacing="8" style="-fx-padding: 4 8 6 8;">
+                                    <Button text="Naplati i zatvori rezervaciju" onAction="#pretvoriUKupovinu"/>
+                                    <Button text="Osvježi" onAction="#refreshData"/>
+                                    <Label fx:id="lblKupRezultat" text=" " wrapText="true"/>
+                                </HBox>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <!-- ── 3. Direktna kupovina ────────────────────── -->
+                    <TitledPane text="3.  Direktna kupovina   (bez rezervacije)" collapsible="false">
+                        <content>
+                            <VBox>
+                                <GridPane hgap="8" vgap="5" style="-fx-padding: 8 8 4 8;">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="140" halignment="RIGHT"/>
+                                        <ColumnConstraints minWidth="280" hgrow="SOMETIMES"/>
+                                    </columnConstraints>
+                                    <Label text="Koncert:"        GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                    <ComboBox fx:id="cbDirKoncert" prefWidth="280" onAction="#onDirKoncertChanged" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="Sektor:"         GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                    <ComboBox fx:id="cbDirSektor"  prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="Broj karata:"    GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                    <Spinner fx:id="spDirBroj" prefWidth="80" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    <Label text="Radnik:"         GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                    <ComboBox fx:id="cbDirRadnik"  prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                    <Label text="Način plaćanja:"  GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                    <ComboBox fx:id="cbDirNacin"   prefWidth="140" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                </GridPane>
+                                <HBox spacing="8" style="-fx-padding: 4 8 6 8;">
+                                    <Button text="Kupi karte direktno" onAction="#direktnaKupovina"/>
+                                    <Button text="Osvježi" onAction="#refreshData"/>
+                                    <Label fx:id="lblDirRezultat" text=" " wrapText="true"/>
+                                </HBox>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <!-- ── 4. Slobodna mjesta ──────────────────────── -->
+                    <TitledPane text="4.  Pregled slobodnih mjesta   (slobodna_mjesta_po_sektoru)" collapsible="false">
+                        <content>
+                            <VBox spacing="4">
+                                <HBox spacing="8" style="-fx-padding: 8 8 4 8;" alignment="CENTER_LEFT">
+                                    <Label text="Koncert:"/>
+                                    <ComboBox fx:id="cbSlobKoncert" prefWidth="280"/>
+                                    <Button text="Provjeri slobodna mjesta" onAction="#pregledSlobodnihMjesta"/>
+                                </HBox>
+                                <TableView fx:id="slobodnaTable" prefHeight="200"
+                                           style="-fx-padding: 0 8 8 8;"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
+
